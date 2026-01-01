@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HDT Drug Discovery Dashboard | 11 Diseases Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>🔬 Host-Directed Therapy Dashboard</h1>
+            <p class="subtitle">Computational Drug Discovery Portfolio | 11 Infectious Diseases</p>
+        </div>
+        <nav class="nav">
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#diseases" class="nav-link">Diseases</a>
+            <a href="#targets" class="nav-link">Targets</a>
+            <a href="#drugs" class="nav-link">Drugs</a>
+            <a href="#analysis" class="nav-link">Analysis</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Overview Section -->
+        <section id="overview" class="section active">
+            <h2>📊 Portfolio Overview</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">11</div>
+                    <div class="stat-label">Diseases Analyzed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">550</div>
+                    <div class="stat-label">Host Genes Curated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">~50</div>
+                    <div class="stat-label">Priority Targets</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Drug Candidates</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="diseaseChart"></canvas>
+            </div>
+
+            <div class="key-findings">
+                <h3>🎯 Key Findings</h3>
+                <div class="finding-cards">
+                    <div class="finding-card">
+                        <h4>Universal Target</h4>
+                        <div class="target-badge">TNF</div>
+                        <p>Present in 11/11 diseases</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>Top Drug</h4>
+                        <div class="drug-badge">Doxycycline</div>
+                        <p>Relevant for 6 diseases</p>
+                    </div>
+                    <div class="finding-card">
+                        <h4>Cost Accessible</h4>
+                        <div class="cost-badge">< ₹200/mo</div>
+                        <p>All NLEM-listed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diseases Section -->
+        <section id="diseases" class="section">
+            <h2>🦠 Disease Portfolio</h2>
+            
+            <div class="search-filter">
+                <input type="text" id="diseaseSearch" placeholder="Search diseases..." class="search-input">
+                <select id="pathogenFilter" class="filter-select">
+                    <option value="all">All Pathogens</option>
+                    <option value="bacterial">Bacterial</option>
+                    <option value="viral">Viral</option>
+                    <option value="parasitic">Parasitic</option>
+                </select>
+            </div>
+
+            <div class="disease-grid" id="diseaseGrid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Targets Section -->
+        <section id="targets" class="section">
+            <h2>🎯 HDT Targets</h2>
+            
+            <div class="chart-container">
+                <canvas id="targetChart"></canvas>
+            </div>
+
+            <div class="target-table-container">
+                <table class="data-table" id="targetTable">
+                    <thead>
+                        <tr>
+                            <th>Target</th>
+                            <th>Diseases</th>
+                            <th>Pathway</th>
+                            <th>Drug Examples</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Drugs Section -->
+        <section id="drugs" class="section">
+            <h2>💊 Drug Candidates</h2>
+            
+            <div class="chart-container">
+                <canvas id="drugChart"></canvas>
+            </div>
+
+            <div class="drug-cards" id="drugCards">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section id="analysis" class="section">
+            <h2>📈 Comparative Analysis</h2>
+            
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h3>Strategy Matrix</h3>
+                    <canvas id="heatmapChart"></canvas>
+                </div>
+                <div class="analysis-card">
+                    <h3>Pathway Distribution</h3>
+                    <canvas id="pathwayChart"></canvas>
+                </div>
+            </div>
+
+            <div class="export-section">
+                <h3>📥 Export Data</h3>
+                <button class="export-btn" onclick="exportData('csv')">Export CSV</button>
+                <button class="export-btn" onclick="exportData('json')">Export JSON</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>HDT Drug Discovery Dashboard | Dr. Siddalingaiah H S | SIMS Tumkur</p>
+        <p>Data: 11 Computational Pipelines | <a href="https://github.com/hssling">GitHub</a></p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
